@@ -1,0 +1,218 @@
+:root {
+  --ink: #1b1f3b;
+  --parchment: #faf8f4;
+  --parchment-dim: #f0ede6;
+  --moss: #2f6f5e;
+  --moss-light: #d7e8e2;
+  --rust: #c1462f;
+  --line: #e2ddd2;
+  --text: #24263f;
+  --text-dim: #6b6d85;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--ink);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(47, 111, 94, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(193, 70, 47, 0.18), transparent 40%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+.card {
+  background: var(--parchment);
+  padding: 2.25rem 2.25rem 2rem;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
+  border-top: 3px solid var(--moss);
+}
+
+.card-header {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin: 0 0 0.35rem;
+}
+
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.subhead {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Signature element: a live completion tracker that fills as valid
+   fields accumulate, giving the person a sense of progress instead of
+   a wall of red errors. */
+.progress {
+  margin: 1.5rem 0 1.75rem;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--parchment-dim);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--moss);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.progress-label {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 2.2rem 0.65rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px var(--moss-light);
+}
+
+input.invalid {
+  border-color: var(--rust);
+}
+
+input.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(193, 70, 47, 0.15);
+}
+
+.check {
+  position: absolute;
+  right: 0.7rem;
+  color: var(--moss);
+  font-size: 0.85rem;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+input.valid ~ .check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hint {
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  margin: 0.35rem 0 0;
+}
+
+.error {
+  color: var(--rust);
+  font-size: 0.78rem;
+  margin: 0.35rem 0 0;
+  min-height: 1rem;
+}
+
+.success {
+  color: var(--moss);
+  font-size: 0.88rem;
+  font-weight: 600;
+  min-height: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+button {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--ink);
+  color: var(--parchment);
+  border: none;
+  border-radius: 3px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--moss);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  background: var(--parchment-dim);
+  color: var(--text-dim);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill,
+  .check,
+  button {
+    transition: none;
+  }
+}
