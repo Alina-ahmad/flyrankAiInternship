@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card" aria-labelledby="settings-title">
+        <header class="card-header">
+          <p class="eyebrow">Account Preferences</p>
+          <h1 id="settings-title">Update your settings</h1>
+          <p class="subtitle">Keep your profile information accurate and secure.</p>
+        </header>
+
+        <form id="settingsForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Jane Doe" />
+              <p class="error" id="fullNameError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="jane@example.com" />
+              <p class="error" id="emailError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="At least 8 characters" />
+              <p class="error" id="passwordError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm Password</label>
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" />
+              <p class="error" id="confirmPasswordError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="13" max="120" placeholder="25" />
+              <p class="error" id="ageError" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="timezone">Time Zone</label>
+              <select id="timezone" name="timezone">
+                <option value="">Select a time zone</option>
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">America/New_York</option>
+                <option value="Europe/London">Europe/London</option>
+                <option value="Asia/Tokyo">Asia/Tokyo</option>
+              </select>
+              <p class="error" id="timezoneError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <input id="newsletter" name="newsletter" type="checkbox" />
+            <label for="newsletter">Send me product updates and tips.</label>
+          </div>
+
+          <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+
+          <button type="submit">Save Settings</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
