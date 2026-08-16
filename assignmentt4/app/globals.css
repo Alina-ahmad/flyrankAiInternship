@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  /* Design tokens v2 — playful, cartoony, intellectual-coding personality
+     Concept: comic panel meets code editor. Category colors double as
+     syntax-highlight tokens (blue=variables, pink=strings, yellow=functions,
+     mint=comments), so the "coding" part is structural, not decorative. */
+  --color-canvas: #fff7e8;   /* warm paper — bright, not moody */
+  --color-surface: #ffffff;
+  --color-ink: #241934;      /* near-black plum — text + comic outlines */
+  --color-muted: #6e6480;
+
+  --color-pink: #ff3e9a;     /* bubblegum — signature accent, "strings" */
+  --color-blue: #4c6fff;     /* code-blue — "variables" */
+  --color-yellow: #ffcb3d;   /* highlighter — "functions" */
+  --color-mint: #14c7a5;     /* mint — "comments" */
+
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-pink: var(--color-pink);
+  --color-blue: var(--color-blue);
+  --color-yellow: var(--color-yellow);
+  --color-mint: var(--color-mint);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Signature element: sticker card — bold outline + offset drop shadow,
+   like a comic panel or a sticker peeling off the page. */
+.sticker {
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--color-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sticker:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--color-ink);
+}
+
+/* Syntax-token pill — used for category tags site-wide */
+.token-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker { transition: none; }
+}
